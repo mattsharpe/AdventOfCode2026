@@ -4,26 +4,17 @@ namespace AdventOfCode2026.Solutions
     {
         public int Part1(string[] input)
         {
-            return input.Sum(line => MinimumLength(line));
+            return input.Sum(MinimumLength);
         }
-          public int Part2(string[] input)
+        public int Part2(string[] input)
         {
             return MinimumLength(string.Join("", input));
         }
 
         private int MinimumLength(string line)
         {
-            int count = 0;
-
-            for (int length = 1; length <= line.Length; length++)
-                {
-                    if(LengthFits(line, length))
-                    {
-                        count += length;
-                        break;
-                    }
-                }
-            return count;
+            return Enumerable.Range(1, line.Length)
+                .First(length => LengthFits(line, length));
         }
 
         private bool LengthFits(string line, int length)
